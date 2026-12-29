@@ -169,11 +169,11 @@
 
     <div class="overlay" id="overlay">
       <h2 id="ovTitle">Жми по готовности</h2>
-      <p id="ovText">Собирай светящиеся капельки 💧<br>и уворачивайся от гирь 🎀</p>
+      <p id="ovText">Собирай светящиеся капельки<br>и уворачивайся от гирь</p>
       <button class="btn" id="ovStart">✨ Начать</button>
     </div>
 
-    <div class="foot">Сделано с ❤️ · По вопросам @Prec1ousss_1</div>
+    <div class="foot">По вопросам @Prec1ousss_1</div>
   </div>
 
 <script>
@@ -376,14 +376,11 @@ ovStart.addEventListener('click', start);
 function gameOver(){
   state.running=false; state.over=true;
   if(state.score>best){ best=state.score; localStorage.setItem('ballBest',best); bestEl.textContent=best; }
-  ovTitle.textContent='Ой-ой! 💥';
+  ovTitle.textContent='Попробуй снова'';
   ovText.innerHTML='Твой счёт: <b>'+state.score+'</b><br>Рекорд: <b>'+best+'</b>';
-  startBtn.textContent='🌿 Ещё раз'; ovStart.textContent='🌿 Ещё раз';
+  startBtn.textContent='Еще раз'; ovStart.textContent='🌿 Ещё раз';
   overlay.classList.remove('hidden');
-}
-
-canvas.addEventListener('pointermove', e=>{ state.mouseX=e.clientX-canvas.getBoundingClientRect().left; });
-canvas.addEventListener('pointerdown', e=>{ state.mouseX=e.clientX-canvas.getBoundingClientRect().left; });
+}canvasas.addEventListener('pointermove', e=>{ state.mouseX=e.clientX-canvas.getBoundingClientRect().left; })canvasas.addEventListener('pointerdown', e=>{ state.mouseX=e.clientX-canvas.getBoundingClientRect().left; });
 
 if(!ctx.roundRect){
   CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){
